@@ -1,10 +1,17 @@
 # Snippet Checker
 
-**See how your page titles and meta descriptions will look in Google, before you publish them.**
+**See how your page titles and meta descriptions will look in Google, before you publish them. Built for marketers and agencies who review many pages at once.**
 
-**[Try it in your browser →](https://kunal-martech.github.io/snippet-checker/#demo)** (nothing to install; your data never leaves your browser)
+**Try it in your browser: [kunal-martech.github.io/snippet-checker](https://kunal-martech.github.io/snippet-checker/#demo)** (nothing to install; your data never leaves your browser)
 
 ![Snippet Checker results: Google-style previews of each page with a score, width meters and a list of what to fix](docs/results.png)
+
+## Results
+
+- **Raised a 494-page professional-services client site from an average score of 62 to 98**, cutting likely cut-off titles from 115 to 1, missing descriptions from 494 to 0 and duplicate titles from 64 to 0, by rewriting its titles and descriptions and checking every row with this tool before delivery.
+- **Caught 7 titles in that delivered set that repeated the brand name**, which the earlier checking script had not looked for, by adding a site-wide brand check.
+- **Checks all 494 pages in under a tenth of a second, and 3,000 near-identical pages in under a second**, by comparing each pair of descriptions with pre-built word sets that stop as soon as a pair can no longer match.
+- **Closed all 6 high and 10 medium issues found in an independent review** before publishing, each locked in by one of 33 automated tests, by testing it as a first-time user, a developer and an accuracy checker who compared its widths with a real browser.
 
 ## What it does, in plain words
 
@@ -17,13 +24,6 @@
 ### Who it's for
 
 Marketers and agencies who write or review titles and descriptions for many pages at once, and want to catch problems before the pages go live.
-
-## Results
-
-- **Raised a 494-page professional-services client site from an average score of 62 to 98**, cutting likely cut-off titles from 115 to 1, missing descriptions from 494 to 0 and duplicate titles from 64 to 0, by rewriting its titles and descriptions and checking every row with this tool before delivery.
-- **Caught 7 titles in that delivered set that repeated the brand name**, which the earlier checking script had not looked for, by adding a site-wide brand check.
-- **Checks all 494 pages in under a tenth of a second, and 3,000 near-identical pages in under a second**, by comparing each pair of descriptions with pre-built word sets that stop as soon as a pair can no longer match.
-- **Closed all 6 high and 10 medium issues found in an independent review** before publishing, each locked in by one of 33 automated tests, by testing it as a first-time user, a developer and an accuracy checker who compared its widths with a real browser.
 
 ## How it decides
 
