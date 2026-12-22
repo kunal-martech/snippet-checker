@@ -20,10 +20,10 @@ Marketers and agencies who write or review titles and descriptions for many page
 
 ## Results
 
-- **Raised a 494-page law-firm client site from an average score of 62 to 98**, cutting likely cut-off titles from 115 to 1, missing descriptions from 494 to 0 and duplicate titles from 64 to 0, by rewriting its titles and descriptions and checking every row with this tool before delivery.
+- **Raised a 494-page professional-services client site from an average score of 62 to 98**, cutting likely cut-off titles from 115 to 1, missing descriptions from 494 to 0 and duplicate titles from 64 to 0, by rewriting its titles and descriptions and checking every row with this tool before delivery.
 - **Caught 7 titles in that delivered set that repeated the brand name**, which the earlier checking script had not looked for, by adding a site-wide brand check.
 - **Checks all 494 pages in under a tenth of a second, and 3,000 near-identical pages in under a second**, by comparing each pair of descriptions with pre-built word sets that stop as soon as a pair can no longer match.
-- **Closed all 6 high and 10 medium issues found in an independent review** before publishing, each locked in by one of 30 automated tests, by testing it as a first-time user, a developer and an accuracy checker who compared its widths with a real browser.
+- **Closed all 6 high and 10 medium issues found in an independent review** before publishing, each locked in by one of 33 automated tests, by testing it as a first-time user, a developer and an accuracy checker who compared its widths with a real browser.
 
 ## How it decides
 
@@ -44,7 +44,7 @@ Google publishes no fixed length for titles or descriptions: it shortens them "a
 
 **In the browser:** open the [live page](https://kunal-martech.github.io/snippet-checker/), or open `index.html` from this folder.
 
-**From the command line** (needs [Node.js](https://nodejs.org)):
+**From the command line** (needs [Node.js](https://nodejs.org) 18 or newer):
 
 ```
 node cli.js pages.csv --brand "Acme Legal" --out report.csv
@@ -52,7 +52,11 @@ node cli.js pages.csv --brand "Acme Legal" --out report.csv
 
 Options: `--title-max 60`, `--desc-max 160`, `--title-col "New Meta Title"`, `--desc-col "New Meta Description"`, `--url-col`, `--keyword-col`, `--json`. CSV files saved in older Windows formats are read too. Exit code 0 means no failures, 1 means some pages failed, 2 means the file could not be read, which suits automated checks.
 
-Try it on `sample.csv`.
+Try it on `sample.csv` (the same 7 pages as the in-page demo).
+
+**Tests:** `npm test` or `node --test` (Node 18+, no dependencies to install).
+
+**Regenerating `widths.js`** needs Python with Pillow and fontTools: `python3 tools/make_widths.py [path/to/Arial.ttf]` (defaults to the macOS Arial path).
 
 ## How it is built
 
@@ -64,3 +68,7 @@ Try it on `sample.csv`.
 - `test/`: automated tests, run with `node --test`
 
 Built with AI coding assistance.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

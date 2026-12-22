@@ -1,9 +1,10 @@
 """Build widths.js: advance widths of printable characters in Arial at the sizes Google uses
-for desktop result titles (20px) and descriptions (14px). Run on a Mac: python3 tools/make_widths.py"""
+for desktop result titles (20px) and descriptions (14px). Run from the repo root: python3 tools/make_widths.py [path/to/Arial.ttf]"""
 import json
+import sys
 from PIL import ImageFont
 
-FONT = "/System/Library/Fonts/Supplemental/Arial.ttf"
+FONT = sys.argv[1] if len(sys.argv) > 1 else "/System/Library/Fonts/Supplemental/Arial.ttf"
 RANGES = [(0x20, 0x7F), (0xA0, 0x180), (0x370, 0x3D0), (0x400, 0x460)]   # Latin, Latin-1, Latin Extended-A, Greek, Cyrillic
 CHARS = "".join(chr(c) for a, b in RANGES for c in range(a, b)) + "–—‘’“”…•·€₹™"
 FONT_CMAP = None

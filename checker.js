@@ -219,7 +219,7 @@
       notes.push('The "almost the same description" check was skipped because there are more than ' + o.nearDuplicateLimit + ' descriptions.');
     } else {
       var sets = withDesc.map(function (x) { return tokenSet(x.d); });
-      var lower = withDesc.map(function (x) { return x.d.toLowerCase(); });
+      var lower = withDesc.map(function (x) { return x.d.toLowerCase().replace(/\s+/g, ' '); });
       var near = withDesc.map(function () { return []; });
       for (var a = 0; a < withDesc.length; a++) {
         var sa = sets[a];
@@ -277,26 +277,42 @@
   // ----- reading spreadsheets (CSV, or text pasted from Excel / Google Sheets)
   // Returns rows of cells. Blank rows inside the data are kept (as empty arrays) so row numbers
   // match the spreadsheet; blank rows at the very start are counted in table.skipped.
-  function parseDelimited(text) {
-    text = clean(text);
-    if (text.charAt(0) === BOM) text = text.slice(1);
-    var firstLine = (text.match(/^[^\r\n]*/) || [''])[0];
-    var counts = { '\t': firstLine.split('\t').length - 1, ';': firstLine.split(';').length - 1, ',': firstLine.split(',').length - 1 };
-    var delim = counts['\t'] && counts['\t'] >= counts[','] ? '\t' : (counts[';'] > counts[','] ? ';' : (counts[','] ? ',' : null));
-    var rows = [], row = [], field = '', q = false;
+  function splitCells(text, delim, literal) {
+    var rows = [], row = [], field = '', q = false, openAt = -1;
     for (var i = 0; i < text.length; i++) {
       var c = text[i];
       if (q) {
         if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
         else field += c;
-      } else if (c === '"' && field === '') q = true;
+      } else if (c === '"' && field === '' && !literal[i]) { q = true; openAt = i; }
       else if (delim && c === delim) { row.push(field); field = ''; }
       else if (c === '\n' || c === '\r') {
         if (c === '\r' && text[i + 1] === '\n') i++;
         row.push(field); rows.push(row); row = []; field = '';
       } else field += c;
     }
+    if (q) return { rows: null, unclosedAt: openAt };
     if (field !== '' || row.length) { row.push(field); rows.push(row); }
+    return { rows: rows, unclosedAt: -1 };
+  }
+
+  function parseDelimited(text) {
+    text = clean(text);
+    if (text.charAt(0) === BOM) text = text.slice(1);
+    var firstLine = (text.match(/^[^\r\n]*/) || [''])[0];
+    var counts = { '\t': 0, ';': 0, ',': 0 }, inQ = false;
+    for (var k = 0; k < firstLine.length; k++) {     // count delimiters outside quotes only
+      var ch = firstLine[k];
+      if (ch === '"') inQ = !inQ;
+      else if (!inQ && counts[ch] !== undefined) counts[ch]++;
+    }
+    var delim = counts['\t'] && counts['\t'] >= counts[','] ? '\t' : (counts[';'] > counts[','] ? ';' : (counts[','] ? ',' : null));
+    var literal = {}, rows;
+    for (;;) {     // an opening quote that never closes is re-read as a plain character, so later rows survive
+      var res = splitCells(text, delim, literal);
+      if (res.unclosedAt < 0) { rows = res.rows; break; }
+      literal[res.unclosedAt] = true;
+    }
     var blank = function (r) { return !r.some(function (v) { return v.trim() !== ''; }); };
     var skipped = 0;
     while (rows.length && blank(rows[0])) { rows.shift(); skipped++; }

@@ -258,6 +258,26 @@ test('review M10 and L4: command line errors are clear and use exit code 2', () 
   assert.ok(r.stdout.includes('Café Crème'));
 });
 
+test('an unclosed quote does not swallow the rest of the file', () => {
+  const t = Array.from(C.parseDelimited('Title,Description\n"5 inch screen, big,desc\nrow2,x\nrow3,y\n'));
+  assert.strictEqual(t.length, 4);
+  assert.deepStrictEqual(t[2], ['row2', 'x']);
+});
+
+test('descriptions differing only by extra spaces are exact, not near, duplicates', () => {
+  const r = C.check([
+    { url: '/a', title: 'Alpha page title long enough here', description: 'Our team handles contracts, property and disputes for families across the city every day.' },
+    { url: '/b', title: 'Beta page title long enough here', description: 'Our team handles  contracts, property and disputes for families across the city every day.' },
+  ]);
+  const codes = r.rows[0].issues.map((i) => i.code);
+  assert.ok(codes.includes('desc-duplicate'));
+  assert.ok(!codes.includes('desc-near-duplicate'));
+});
+
+test('delimiter sniffing ignores delimiters inside quoted header fields', () => {
+  assert.deepStrictEqual(Array.from(C.parseDelimited('"Title, new";"Description"\nA;B')), [['Title, new', 'Description'], ['A', 'B']]);
+});
+
 test('no invisible BOM characters inside the source files', () => {
   ['checker.js', 'cli.js', 'index.html', 'test/checker.test.js'].forEach((f) => {
     assert.ok(!fs.readFileSync(path.join(__dirname, '..', f), 'utf8').includes(String.fromCharCode(0xFEFF)), f);
