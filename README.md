@@ -4,7 +4,9 @@
 
 **Try it in your browser: [kunal-martech.github.io/snippet-checker](https://kunal-martech.github.io/snippet-checker/#demo)** (nothing to install; your data never leaves your browser)
 
-![Snippet Checker results: Google-style previews of each page with a score, width meters and a list of what to fix](docs/results.png)
+![Snippet Checker showing sample results](docs/screenshot.png)
+
+*Sample data. Runs entirely in your browser.*
 
 ## Results
 
